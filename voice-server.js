@@ -152,8 +152,8 @@ async function handleCall(elksSocket) {
   }
 }
 
-const wss = new WebSocketServer({ port: LISTEN_PORT });
-console.log(`Voice bridge listening on ws://0.0.0.0:${LISTEN_PORT}`);
+const wss = new WebSocketServer({ port: WS_PORT });
+console.log(`Voice bridge listening on ws://0.0.0.0:${WS_PORT}`);
 
 wss.on('connection', (elksSocket) => {
   handleCall(elksSocket).catch((err) => console.error('Call error:', err));
