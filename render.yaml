@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: pizza-menu-app
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PIZZERIA_PHONE
+        sync: false
+
+  - type: web
+    name: pizza-voice-server
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm run start:voice
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: APP_URL
+        value: https://pizza-menu-app.onrender.com

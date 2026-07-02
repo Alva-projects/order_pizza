@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <title>Personal – Pizzeria</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <h1>Personal</h1>
+
+  <div id="step-login">
+    <label>Användarnamn</label>
+    <input id="username" type="text" />
+    <label>Lösenord</label>
+    <input id="password" type="password" />
+    <button id="login">Logga in</button>
+  </div>
+
+  <div id="step-orders" style="display:none">
+    <h2>Inkomna ordrar</h2>
+    <ul id="orders"></ul>
+  </div>
+
+  <div id="status"></div>
+
+  <script>
+    const status = document.getElementById('status');
+    let token = '';
+
+    document.getElementById('login').onclick = async () => {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const res = await fetch('/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        token = data.token;
+        document.getElementById('step-login').style.display = 'none';
+        document.getElementById('step-orders').style.display = 'block';
+        loadOrders();
+      } else {
+        status.textContent = 'Fel: ' + data.error;
+      }
+    };
+
+    async function loadOrders() {
+      const res = await fetch('/api/orders', { headers: { 'X-Admin-Token': token } });
+      const orders = await res.json();
+      document.getElementById('orders').innerHTML = orders.length
+        ? orders
+            .map(
+              (o) => `<li>
+                <strong>${o.phone}</strong> <span class="price">${o.total} kr</span>
+                <ul>${o.items.map((item) => `<li>${item}</li>`).join('')}</ul>
+                Leveransadress: ${o.address}<br>
+                <small>${new Date(o.createdAt).toLocaleString('sv-SE')}</small>
+              </li>`
+            )
+            .join('')
+        : '<li>Inga ordrar än.</li>';
+    }
+  </script>
+</body>
+</html>

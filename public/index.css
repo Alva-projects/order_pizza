@@ -1,0 +1,46 @@
+body {
+  font-family: sans-serif;
+  max-width: 480px;
+  margin: 4rem auto;
+  background-color: #fff7ec;
+  color: #3a2a1a;
+}
+h1 {
+  text-align: center;
+}
+#phone-line {
+  text-align: center;
+  font-size: 1.1rem;
+}
+#phone-line a {
+  font-weight: bold;
+  color: #c1391f;
+}
+#menu, #orders {
+  list-style: none;
+  padding: 0;
+}
+#menu li, #orders li {
+  background: white;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+#orders li ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin: 0.25rem 0;
+}
+input, button {
+  font-size: 1rem;
+  padding: 0.5rem;
+  width: 100%;
+  margin-top: 0.5rem;
+  box-sizing: border-box;
+}
+.price {
+  float: right;
+  font-weight: bold;
+  color: #c1391f;
+}

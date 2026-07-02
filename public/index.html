@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <title>Pizzeria</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <h1>🍕 Pizzeria</h1>
+  <p id="phone-line">Ring <span id="phone">...</span> för att beställa – en AI tar emot din order!</p>
+
+  <ul id="menu"></ul>
+
+  <p style="text-align:center"><a href="admin.html">Personal</a></p>
+
+  <script>
+    fetch('/config')
+      .then((res) => res.json())
+      .then((config) => {
+        const phoneEl = document.getElementById('phone');
+        phoneEl.textContent = config.phone;
+        phoneEl.outerHTML = `<a href="tel:${config.phone}">${config.phone}</a>`;
+      });
+
+    fetch('/menu')
+      .then((res) => res.json())
+      .then((menu) => {
+        const list = document.getElementById('menu');
+        list.innerHTML = menu
+          .map((p) => `<li><strong>${p.name}</strong> – ${p.desc} <span class="price">${p.price} kr</span></li>`)
+          .join('');
+      });
+  </script>
+</body>
+</html>
