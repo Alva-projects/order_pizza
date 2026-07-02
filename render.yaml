@@ -19,4 +19,4 @@ services:
       - key: OPENAI_API_KEY
         sync: false
       - key: APP_URL
-        value: https://pizza-menu-app.onrender.com
+        value: https://pizza-menu-app-xtyt.onrender.com
