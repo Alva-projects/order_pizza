@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import http from 'node:http';
 import { WebSocketServer, WebSocket } from 'ws';
 import { on, once } from 'node:events';
 import { MENU } from './menu.js';
@@ -152,7 +153,14 @@ async function handleCall(elksSocket) {
   }
 }
 
-const wss = new WebSocketServer({ port: LISTEN_PORT });
+// Plain HTTP requests get a 200 (46elks appears to probe the voice_start URL
+// over HTTP before opening the websocket connection for the actual call).
+const server = http.createServer((req, res) => {
+  res.writeHead(200);
+  res.end();
+});
+const wss = new WebSocketServer({ server });
+server.listen(LISTEN_PORT);
 console.log(`Voice bridge listening on ws://0.0.0.0:${LISTEN_PORT}`);
 
 wss.on('connection', (elksSocket) => {
